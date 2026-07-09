@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Mr.Find - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Single font request, no duplicate -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "secondary-container": "#d0e1fb",
+          "on-tertiary-container": "#ffe3db",
+          "on-error": "#ffffff",
+          "on-primary-container": "#e5e8ff",
+          "on-secondary": "#ffffff",
+          "on-error-container": "#93000a",
+          "surface-container-lowest": "#ffffff",
+          "surface-bright": "#fcf8fb",
+          "background": "#f8f7fa",
+          "inverse-on-surface": "#f3f0f2",
+          "secondary": "#505f76",
+          "error-container": "#ffdad6",
+          "secondary-fixed-dim": "#b7c8e1",
+          "inverse-surface": "#303032",
+          "on-surface-variant": "#434656",
+          "on-surface": "#1b1b1d",
+          "error": "#ba1a1a",
+          "tertiary-fixed": "#ffdbd1",
+          "primary-container": "#0057ff",
+          "on-primary": "#ffffff",
+          "outline-variant": "#c3c5d9",
+          "tertiary-container": "#c13600",
+          "outline": "#737688",
+          "primary": "#0043c8",
+          "on-tertiary": "#ffffff",
+          "inverse-primary": "#b6c4ff",
+          "surface-container-low": "#f0eef2",
+          "primary-fixed": "#dce1ff",
+          "on-primary-fixed": "#001550",
+          "surface-variant": "#e4e2e4",
+          "surface-container-high": "#eae7ea",
+          "on-background": "#1b1b1d",
+          "surface": "#fcf8fb",
+          "surface-container": "#f0edef",
+          "surface-tint": "#004ee7",
+          "primary-fixed-dim": "#b6c4ff",
+          "surface-container-highest": "#e4e2e4",
+          "tertiary": "#972800",
+          "surface-dim": "#dcd9dc",
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "2xl": "1rem",
+          "3xl": "1.5rem",
+          "full": "9999px"
+        },
+        spacing: {
+          "unit-md": "1rem",
+          "unit-xl": "2.5rem",
+          "unit-lg": "1.5rem",
+          "unit-xs": "0.25rem",
+          "margin-desktop": "2.5rem",
+          "unit-sm": "0.5rem",
+          "gutter": "1rem",
+          "margin-mobile": "1.25rem"
+        },
+        fontFamily: {
+          sans: ["Inter", "sans-serif"],
+        },
+        fontSize: {
+          "display-lg-mobile": ["34px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+          "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "500" }],
+          "body-md": ["15px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }],
+          "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+          "label-sm": ["11px", { lineHeight: "13px", letterSpacing: "0.02em", fontWeight: "600" }],
+          "body-lg": ["17px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "400" }],
+          "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }],
+          "headline-lg": ["28px", { lineHeight: "34px", letterSpacing: "-0.01em", fontWeight: "600" }]
+        }
+      },
+    },
+  }
+</script>
+<style>
+  /* ── Base ── */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: max(884px, 100dvh);
+    background: #f8f7fa;
+    /* Subtle texture */
+    background-image: radial-gradient(circle at 20% 10%, rgba(0,67,200,0.04) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, rgba(151,40,0,0.03) 0%, transparent 50%);
+    overscroll-behavior: none;
+  }
+
+  /* ── Scrollbar hiding ── */
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* ── Glass surface ── */
+  .glass-surface {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 0.5px solid rgba(255,255,255,0.55);
+  }
+
+  /* ── Reduced motion: skip all transitions ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ── GPU-composited transitions (only transform + opacity, no layout) ── */
+  .btn-bounce {
+    transition: transform 160ms cubic-bezier(0.34,1.56,0.64,1), opacity 120ms ease;
+    will-change: transform;
+  }
+  .btn-bounce:active { transform: scale(0.92); opacity: 0.85; }
+
+  .card-lift {
+    transition: transform 220ms cubic-bezier(0.22,1,0.36,1), box-shadow 220ms ease;
+    will-change: transform;
+  }
+  .card-lift:hover { transform: translateY(-2px) scale(1.005); box-shadow: 0 8px 32px rgba(0,0,0,0.10); }
+  .card-lift:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+
+  /* ── Header glass ── */
+  .header-glass {
+    background: rgba(252,248,251,0.84);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border-bottom: 0.5px solid rgba(195,197,217,0.3);
+  }
+
+  /* ── Search bar focus ring ── */
+  .search-input {
+    transition: background 180ms ease, box-shadow 180ms ease;
+    outline: none;
+  }
+  .search-input:focus {
+    background: #ffffff;
+    box-shadow: 0 0 0 2.5px rgba(0,67,200,0.3), 0 2px 16px rgba(0,67,200,0.08);
+  }
+  .search-icon-transition {
+    transition: color 180ms ease;
+  }
+
+  /* ── Category pill (active tint) ── */
+  .cat-card {
+    transition: transform 180ms cubic-bezier(0.34,1.56,0.64,1), box-shadow 180ms ease, background 140ms ease;
+    will-change: transform;
+  }
+  .cat-card:active { transform: scale(0.88); }
+  .cat-card.active-cat {
+    background: rgba(0,67,200,0.12) !important;
+    box-shadow: 0 0 0 1.5px rgba(0,67,200,0.25);
+  }
+
+  /* ── Nav tab pill indicator ── */
+  .nav-btn {
+    position: relative;
+    transition: color 200ms ease;
+  }
+  .nav-btn .nav-icon {
+    transition: transform 220ms cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .nav-btn.active .nav-icon { transform: translateY(-1px) scale(1.1); }
+  .nav-pill {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: rgba(0,67,200,0.10);
+    transform: scale(0);
+    transition: transform 220ms cubic-bezier(0.34,1.56,0.64,1);
+    z-index: -1;
+  }
+  .nav-btn.active .nav-pill { transform: scale(1); }
+
+  /* ── Emergency pulse ── */
+  @keyframes pulse-ring {
+    0%   { transform: scale(1);   opacity: 0.6; }
+    70%  { transform: scale(1.55); opacity: 0; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+  .emergency-pulse {
+    position: relative;
+    display: inline-flex;
+  }
+  .emergency-pulse::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #ba1a1a;
+    animation: pulse-ring 2s cubic-bezier(0.215,0.61,0.355,1) infinite;
+  }
+
+  /* ── Staggered entrance animation ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .anim-in {
+    opacity: 0;
+    animation: fadeSlideUp 420ms cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+  .delay-1 { animation-delay: 60ms; }
+  .delay-2 { animation-delay: 120ms; }
+  .delay-3 { animation-delay: 180ms; }
+  .delay-4 { animation-delay: 240ms; }
+  .delay-5 { animation-delay: 300ms; }
+  .delay-6 { animation-delay: 360ms; }
+
+  /* ── Star fill icon helper ── */
+  .icon-fill { font-variation-settings: 'FILL' 1; }
+
+  /* ── Avatar ring ── */
+  .avatar-ring {
+    transition: transform 200ms cubic-bezier(0.34,1.56,0.64,1), box-shadow 200ms ease;
+  }
+  .avatar-ring:active { transform: scale(0.92); }
+  .avatar-ring:hover  { box-shadow: 0 0 0 3px rgba(0,67,200,0.2); }
+
+  /* ── Image lazy shimmer ── */
+  .img-skeleton {
+    background: linear-gradient(90deg, #eae8ec 25%, #f0eef2 50%, #eae8ec 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease infinite;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  img { transition: opacity 300ms ease; }
+  img.loaded { opacity: 1; }
+
+  /* ── Bottom nav safe area ── */
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+  /* ── Badge ── */
+  .badge {
+    position: absolute;
+    top: 0; right: 0;
+    width: 8px; height: 8px;
+    border-radius: 9999px;
+    background: #ba1a1a;
+    border: 1.5px solid #fcf8fb;
+  }
+
+  /* ── Scroll progress ── */
+  #scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, #0043c8, #0057ff);
+    z-index: 100;
+    transition: width 60ms linear;
+    border-radius: 0 2px 2px 0;
+  }
+</style>
+</head>
+
+<body class="text-on-surface selection:bg-primary/20">
+
+<!-- Scroll progress indicator -->
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<!-- ── Top App Bar ── -->
+<header class="header-glass fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-unit-sm">
+  <div class="flex flex-col">
+    <span class="text-label-sm text-outline uppercase tracking-wider flex items-center gap-1">
+      <span class="material-symbols-outlined text-[12px] opacity-60">near_me</span>
+      Your location
+    </span>
+    <span class="text-headline-md font-bold text-on-surface leading-tight">San Francisco, CA</span>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <!-- Notifications with badge -->
+    <button class="btn-bounce relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container" aria-label="Notifications">
+      <span class="material-symbols-outlined text-[22px]">notifications</span>
+      <span class="badge"></span>
+    </button>
+    <!-- Avatar -->
+    <button class="avatar-ring w-10 h-10 rounded-full border-2 border-primary/20 p-0.5 overflow-hidden" aria-label="Profile">
+      <img class="w-full h-full object-cover rounded-full" loading="eager"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZnfjeag6iYmavMoA5Eu2Jmoivl-dSPOIo6ZqFj7enK_vii4ya6kqGgScS4o6nGJBMBTv4nvYq9jVPCxwkeB6N_DP37NiiSpTF7yi8varVwulBDrfZatbjOJrgen34dPDV1bmNNVZe_boyXNJYry-sGDlZAIaEZ4LC4w3CXnCj-JowIydw6pSu6YTo5smqFG-hnpQB7LKsyy1OfsNPwdMQ189UnOmERsLkfGRzFFZ7jsDIw1HIuoxiLs_0OcPyTGi1Zk-tJPXhAa0w"
+        alt="Alex's profile photo"
+        onload="this.classList.add('loaded'); this.parentElement.classList.remove('img-skeleton')"/>
+    </button>
+  </div>
+</header>
+
+<!-- ── Main Content ── -->
+<main class="pt-[76px] pb-[88px] px-margin-mobile max-w-screen-xl mx-auto space-y-unit-xl">
+
+  <!-- Greeting & Search -->
+  <section class="space-y-unit-lg anim-in delay-1">
+    <div>
+      <h1 class="text-display-lg-mobile text-on-surface">Hello, Alex 👋</h1>
+      <p class="text-body-lg text-on-surface-variant mt-0.5">What do you need help with today?</p>
+    </div>
+    <div class="relative group">
+      <span class="search-icon-transition material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none group-focus-within:text-primary">
+        search
+      </span>
+      <input
+        id="main-search"
+        class="search-input w-full h-14 pl-12 pr-12 bg-surface-container-low rounded-2xl text-body-md placeholder:text-outline border border-transparent focus:border-primary/20 shadow-[0_1px_4px_rgba(0,0,0,0.05)]"
+        placeholder="Search doctors, plumbers, tutors…"
+        type="search"
+        autocomplete="off"
+        aria-label="Search for services"/>
+      <!-- Voice search affordance -->
+      <button class="btn-bounce absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-outline hover:text-primary rounded-full" aria-label="Search by voice">
+        <span class="material-symbols-outlined text-[20px]">mic</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="space-y-unit-md anim-in delay-2">
+    <div class="flex justify-between items-center">
+      <h2 class="text-headline-md text-on-surface">Categories</h2>
+      <button class="btn-bounce text-primary text-label-md font-semibold px-2 py-1 rounded-lg hover:bg-primary/8 -mr-2">See All</button>
+    </div>
+
+    <div class="flex gap-3 overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile py-2">
+      <!-- Each category -->
+      <div class="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer" role="button" aria-label="Doctors">
+        <div class="cat-card w-[72px] h-[72px] glass-surface rounded-[22px] flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.05)] active-cat" tabindex="0">
+          <span class="material-symbols-outlined icon-fill text-primary text-[28px]">medical_services</span>
+        </div>
+        <span class="text-label-md text-on-surface font-medium">Doctors</span>
+      </div>
+
+      <div class="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer" role="button" aria-label="Electricians">
+        <div class="cat-card w-[72px] h-[72px] glass-surface rounded-[22px] flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.05)]" tabindex="0">
+          <span class="material-symbols-outlined text-primary text-[28px]">bolt</span>
+        </div>
+        <span class="text-label-md text-on-surface-variant font-medium">Electricians</span>
+      </div>
+
+      <div class="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer" role="button" aria-label="Plumbers">
+        <div class="cat-card w-[72px] h-[72px] glass-surface rounded-[22px] flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.05)]" tabindex="0">
+          <span class="material-symbols-outlined text-primary text-[28px]">plumbing</span>
+        </div>
+        <span class="text-label-md text-on-surface-variant font-medium">Plumbers</span>
+      </div>
+
+      <div class="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer" role="button" aria-label="Tutors">
+        <div class="cat-card w-[72px] h-[72px] glass-surface rounded-[22px] flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.05)]" tabindex="0">
+          <span class="material-symbols-outlined text-primary text-[28px]">school</span>
+        </div>
+        <span class="text-label-md text-on-surface-variant font-medium">Tutors</span>
+      </div>
+
+      <div class="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer" role="button" aria-label="Carpenters">
+        <div class="cat-card w-[72px] h-[72px] glass-surface rounded-[22px] flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.05)]" tabindex="0">
+          <span class="material-symbols-outlined text-primary text-[28px]">home_repair_service</span>
+        </div>
+        <span class="text-label-md text-on-surface-variant font-medium">Carpenters</span>
+      </div>
+
+      <div class="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer" role="button" aria-label="More categories">
+        <div class="cat-card w-[72px] h-[72px] glass-surface rounded-[22px] flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.05)]" tabindex="0">
+          <span class="material-symbols-outlined text-outline text-[28px]">apps</span>
+        </div>
+        <span class="text-label-md text-on-surface-variant font-medium">More</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Services Card -->
+  <section class="anim-in delay-3">
+    <div class="relative w-full overflow-hidden rounded-3xl p-5 bg-gradient-to-br from-[#fff0ee] to-[#ffdad6] border border-error/12 shadow-[0_4px_24px_rgba(186,26,26,0.08)]">
+      <!-- Background icon -->
+      <div class="absolute -top-2 -right-3 opacity-[0.07]" aria-hidden="true">
+        <span class="material-symbols-outlined icon-fill text-error" style="font-size:130px;">emergency</span>
+      </div>
+
+      <div class="relative z-10 flex items-center gap-4">
+        <!-- Pulse icon -->
+        <div class="emergency-pulse flex-shrink-0">
+          <div class="w-12 h-12 rounded-full bg-error flex items-center justify-center shadow-[0_4px_16px_rgba(186,26,26,0.4)]">
+            <span class="material-symbols-outlined icon-fill text-white text-[22px]">emergency</span>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 mb-1.5 rounded-full bg-error/10 border border-error/15">
+            <span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+            <span class="text-label-sm text-error font-bold tracking-wider uppercase">Live response</span>
+          </div>
+          <h3 class="text-headline-md text-on-surface leading-tight">Need help right now?</h3>
+          <p class="text-body-md text-on-surface-variant mt-0.5">Plumbers, mechanics &amp; locksmiths within 3 miles.</p>
+        </div>
+
+        <button class="btn-bounce flex-shrink-0 bg-error text-white px-4 py-2.5 rounded-2xl text-label-md font-semibold shadow-[0_4px_16px_rgba(186,26,26,0.35)] whitespace-nowrap">
+          Find Help
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Professionals -->
+  <section class="space-y-unit-md anim-in delay-4">
+    <div class="flex justify-between items-center">
+      <h2 class="text-headline-md text-on-surface">Trending Near You</h2>
+      <button class="btn-bounce text-primary text-label-md font-semibold px-2 py-1 rounded-lg hover:bg-primary/8 -mr-2">View All</button>
+    </div>
+
+    <div class="flex gap-4 overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile py-2">
+
+      <!-- Professional Card 1 -->
+      <article class="card-lift flex-shrink-0 w-[260px] bg-white rounded-3xl overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.06)] border border-surface-variant/30 cursor-pointer">
+        <div class="h-36 w-full relative img-skeleton">
+          <img class="w-full h-full object-cover opacity-0"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjhZ9-B5PDWa1AjycrgtLqWdY8M8axtF9rXpLlVlNcLgohnowQbelImb-lpfJMjh93hPLsSUSbnhbEz0H1nKRPhT_r3pJFO66p4KMb1F07YYQH81AQIzuxb25ryHVlMvk3Yl_cv3B9JQd-8MxlrQLGo-T_FPqbpds63tAJt8cqZl8cpp4jU3pZ9rc1-kWuGlOPjIV30kVbPsZLYvyp661I6ZTMix8HCcgIHYdT6kCaBWnFWx7zxM_aQDh6w3OFratnLh8hajldm4ZX"
+            alt="David Chen, Master Electrician"
+            loading="lazy"
+            onload="this.classList.add('loaded'); this.parentElement.classList.remove('img-skeleton')"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+          <!-- Rating badge -->
+          <div class="absolute top-2.5 right-2.5 bg-white/92 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+            <span class="material-symbols-outlined icon-fill text-yellow-500 text-[13px]">star</span>
+            <span class="text-label-sm text-on-surface font-bold">4.9</span>
+          </div>
+          <!-- Availability badge -->
+          <div class="absolute bottom-2.5 left-2.5 bg-white/92 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1.5 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+            <span class="text-label-sm text-green-700 font-semibold">Available now</span>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-2.5">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="text-[16px] font-semibold leading-tight text-on-surface">David Chen</h4>
+              <p class="text-label-sm text-outline mt-0.5">Master Electrician</p>
+            </div>
+            <span class="material-symbols-outlined icon-fill text-primary text-[20px]">verified</span>
+          </div>
+          <div class="flex items-center gap-3 text-on-surface-variant text-label-md">
+            <div class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]">distance</span>
+              1.2 mi
+            </div>
+            <div class="h-3 w-px bg-outline-variant"></div>
+            <div class="flex items-center gap-1 text-primary font-semibold">
+              <span class="material-symbols-outlined text-[15px]">payments</span>
+              $85/hr
+            </div>
+          </div>
+          <button class="btn-bounce w-full bg-primary/8 text-primary text-label-md font-semibold py-2 rounded-xl hover:bg-primary/14 transition-colors">
+            Book Now
+          </button>
+        </div>
+      </article>
+
+      <!-- Professional Card 2 -->
+      <article class="card-lift flex-shrink-0 w-[260px] bg-white rounded-3xl overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.06)] border border-surface-variant/30 cursor-pointer">
+        <div class="h-36 w-full relative img-skeleton">
+          <img class="w-full h-full object-cover opacity-0"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoHbGCkVbnKkEmWAnYFjKWgPpVvdck05rF0f3XjAQkC7X9wb_wKSK9fIijSgsMXGJxZSTeFa66fiYarYx5NP9k89bTjw-24HpWM857HpPR2WkNwCvMuJxhjWI2MPtQypTtydhpi9PTpbjUZYqdmw__6N4zxA-QiXTn8CL6GrU0mlN0l8fCFNiAzWwz5f3zx4SLeOUIV6r9k9Ntvplg_1fzMidEq9lYyzDC3R5_wk17tSaicys9dHhVVB4UkfslHyCh43_rdLfq69Zb"
+            alt="Sarah Miller, Plumbing Specialist"
+            loading="lazy"
+            onload="this.classList.add('loaded'); this.parentElement.classList.remove('img-skeleton')"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+          <div class="absolute top-2.5 right-2.5 bg-white/92 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+            <span class="material-symbols-outlined icon-fill text-yellow-500 text-[13px]">star</span>
+            <span class="text-label-sm text-on-surface font-bold">4.8</span>
+          </div>
+          <div class="absolute bottom-2.5 left-2.5 bg-white/92 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1.5 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+            <span class="text-label-sm text-green-700 font-semibold">Available now</span>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-2.5">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="text-[16px] font-semibold leading-tight text-on-surface">Sarah Miller</h4>
+              <p class="text-label-sm text-outline mt-0.5">Plumbing Specialist</p>
+            </div>
+            <span class="material-symbols-outlined icon-fill text-primary text-[20px]">verified</span>
+          </div>
+          <div class="flex items-center gap-3 text-on-surface-variant text-label-md">
+            <div class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]">distance</span>
+              0.8 mi
+            </div>
+            <div class="h-3 w-px bg-outline-variant"></div>
+            <div class="flex items-center gap-1 text-primary font-semibold">
+              <span class="material-symbols-outlined text-[15px]">payments</span>
+              $95/hr
+            </div>
+          </div>
+          <button class="btn-bounce w-full bg-primary/8 text-primary text-label-md font-semibold py-2 rounded-xl hover:bg-primary/14 transition-colors">
+            Book Now
+          </button>
+        </div>
+      </article>
+
+      <!-- Professional Card 3 (bonus) -->
+      <article class="card-lift flex-shrink-0 w-[260px] bg-white rounded-3xl overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.06)] border border-surface-variant/30 cursor-pointer">
+        <div class="h-36 w-full bg-gradient-to-br from-primary-fixed to-secondary-container flex items-center justify-center relative">
+          <span class="material-symbols-outlined icon-fill text-primary text-[56px] opacity-30">carpenter</span>
+          <div class="absolute top-2.5 right-2.5 bg-white/92 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+            <span class="material-symbols-outlined icon-fill text-yellow-500 text-[13px]">star</span>
+            <span class="text-label-sm text-on-surface font-bold">4.7</span>
+          </div>
+          <div class="absolute bottom-2.5 left-2.5 bg-white/92 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1.5 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+            <span class="text-label-sm text-yellow-700 font-semibold">In 2 hrs</span>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-2.5">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="text-[16px] font-semibold leading-tight text-on-surface">Marcus Webb</h4>
+              <p class="text-label-sm text-outline mt-0.5">Senior Carpenter</p>
+            </div>
+            <span class="material-symbols-outlined icon-fill text-primary text-[20px]">verified</span>
+          </div>
+          <div class="flex items-center gap-3 text-on-surface-variant text-label-md">
+            <div class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]">distance</span>
+              2.1 mi
+            </div>
+            <div class="h-3 w-px bg-outline-variant"></div>
+            <div class="flex items-center gap-1 text-primary font-semibold">
+              <span class="material-symbols-outlined text-[15px]">payments</span>
+              $75/hr
+            </div>
+          </div>
+          <button class="btn-bounce w-full bg-primary/8 text-primary text-label-md font-semibold py-2 rounded-xl hover:bg-primary/14 transition-colors">
+            Book Now
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Recommended Grid -->
+  <section class="space-y-unit-md pb-4 anim-in delay-5">
+    <h2 class="text-headline-md text-on-surface">Recommended for You</h2>
+    <div class="grid grid-cols-2 gap-3">
+
+      <!-- Recommended Item 1 -->
+      <article class="card-lift bg-white rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-surface-variant/30 cursor-pointer">
+        <div class="w-full aspect-square img-skeleton">
+          <img class="w-full h-full object-cover opacity-0"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfyoASMQLHfeES6K2dE8rnbbRgR5Gcx8WZjBro_0Tl07Kbq7kD2l1GhagLIILrZ3J60lNHIWLtkyZS09i6mADgg4w_KfP0DUnB43qfyjUkflxTj4JC9Kf2ehij_QpSFPj2F9OPsBU65sGYwEg4XJeH_l87fKQVdxIft-RadsUvCmCi8ppkXNlb7yn1W_RibTMFRqFs6KT056N9ag4-z7-gePcMDCpsKIBu8ZBvuAcSpfWl0TqvHU8GMHcMglr_k_hgtsT5PBZl-Bae"
+            alt="Physics and Math Tutoring"
+            loading="lazy"
+            onload="this.classList.add('loaded'); this.parentElement.classList.remove('img-skeleton')"/>
+        </div>
+        <div class="p-3">
+          <h5 class="text-label-md text-on-surface font-semibold line-clamp-1">Physics &amp; Math</h5>
+          <p class="text-label-sm text-primary font-semibold mt-0.5">From $45/session</p>
+        </div>
+      </article>
+
+      <!-- Recommended Item 2 -->
+      <article class="card-lift bg-white rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-surface-variant/30 cursor-pointer">
+        <div class="w-full aspect-square img-skeleton">
+          <img class="w-full h-full object-cover opacity-0"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcKpWsLIzxM1Jlgzmcl52czmbwxx0cwwt6hP3ObhM3dH4vjBxIE7XBkfYsv04Av96spoi0h4A1c1Qe9DsZpvfDIidyDopzBDrHuLNty8QU_lncBcooKTLcspdd0YY7bw52VSLD20841Q6qoqKZ6y2JwlHGCgLob1a7S_FOk8zwNTmI1L-a1SX3wBmW2cfEfktztpAeAYDAHBa6tYYtvtB_YgaRgkIB_ekGogL4o6EWWQAwhskAUqvOz_yW_rtpV5bHXfKBE2Hg_Bhv"
+            alt="Premium Home Cleaning"
+            loading="lazy"
+            onload="this.classList.add('loaded'); this.parentElement.classList.remove('img-skeleton')"/>
+        </div>
+        <div class="p-3">
+          <h5 class="text-label-md text-on-surface font-semibold line-clamp-1">Home Cleaning</h5>
+          <p class="text-label-sm text-primary font-semibold mt-0.5">From $120/visit</p>
+        </div>
+      </article>
+
+      <!-- Recommended Item 3 -->
+      <article class="card-lift bg-white rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-surface-variant/30 cursor-pointer">
+        <div class="w-full aspect-square bg-gradient-to-br from-[#f0f4ff] to-[#e5eaff] flex items-center justify-center">
+          <span class="material-symbols-outlined icon-fill text-primary text-[48px] opacity-40">sports_soccer</span>
+        </div>
+        <div class="p-3">
+          <h5 class="text-label-md text-on-surface font-semibold line-clamp-1">Personal Training</h5>
+          <p class="text-label-sm text-primary font-semibold mt-0.5">From $60/session</p>
+        </div>
+      </article>
+
+      <!-- Recommended Item 4 -->
+      <article class="card-lift bg-white rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-surface-variant/30 cursor-pointer">
+        <div class="w-full aspect-square bg-gradient-to-br from-[#fff5f2] to-[#ffe5dc] flex items-center justify-center">
+          <span class="material-symbols-outlined icon-fill text-tertiary text-[48px] opacity-40">local_dining</span>
+        </div>
+        <div class="p-3">
+          <h5 class="text-label-md text-on-surface font-semibold line-clamp-1">Personal Chef</h5>
+          <p class="text-label-sm text-primary font-semibold mt-0.5">From $200/event</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Bottom Navigation Bar ── -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/88 backdrop-blur-2xl border-t border-surface-variant/40 shadow-[0_-4px_24px_rgba(0,0,0,0.05)] pb-safe"
+     aria-label="Main navigation">
+  <div class="flex justify-around items-center h-16 px-unit-sm">
+
+    <button class="nav-btn active flex flex-col items-center justify-center gap-0.5 w-16 h-14 text-primary rounded-[14px]" aria-label="Home" aria-current="page">
+      <div class="nav-pill"></div>
+      <span class="nav-icon material-symbols-outlined icon-fill text-[24px]">home</span>
+      <span class="text-label-sm font-semibold">Home</span>
+    </button>
+
+    <button class="nav-btn flex flex-col items-center justify-center gap-0.5 w-16 h-14 text-on-surface-variant rounded-[14px]" aria-label="Search">
+      <div class="nav-pill"></div>
+      <span class="nav-icon material-symbols-outlined text-[24px]">search</span>
+      <span class="text-label-sm">Search</span>
+    </button>
+
+    <button class="nav-btn flex flex-col items-center justify-center gap-0.5 w-16 h-14 text-on-surface-variant rounded-[14px]" aria-label="Bookings">
+      <div class="nav-pill"></div>
+      <span class="nav-icon material-symbols-outlined text-[24px]">calendar_today</span>
+      <span class="text-label-sm">Bookings</span>
+    </button>
+
+    <button class="nav-btn relative flex flex-col items-center justify-center gap-0.5 w-16 h-14 text-on-surface-variant rounded-[14px]" aria-label="Alerts">
+      <div class="nav-pill"></div>
+      <span class="nav-icon material-symbols-outlined text-[24px]">notifications</span>
+      <span class="badge" style="top:10px;right:12px;"></span>
+      <span class="text-label-sm">Alerts</span>
+    </button>
+
+    <button class="nav-btn flex flex-col items-center justify-center gap-0.5 w-16 h-14 text-on-surface-variant rounded-[14px]" aria-label="Profile">
+      <div class="nav-pill"></div>
+      <span class="nav-icon material-symbols-outlined text-[24px]">person</span>
+      <span class="text-label-sm">Profile</span>
+    </button>
+
+  </div>
+</nav>
+
+<script>
+/* ── Performance: passive event listeners everywhere ── */
+
+/* Scroll progress bar */
+const progressBar = document.getElementById('scroll-progress');
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, { passive: true });
+
+/* Category tab switching */
+const catCards = document.querySelectorAll('.cat-card');
+catCards.forEach(card => {
+  card.addEventListener('click', () => {
+    catCards.forEach(c => c.classList.remove('active-cat'));
+    card.parentElement.querySelector('span.text-label-md').style.color = 'var(--tw-color-on-surface)';
+    card.classList.add('active-cat');
+  });
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') card.click(); });
+});
+
+/* Bottom nav tab switching */
+const navBtns = document.querySelectorAll('.nav-btn');
+navBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    navBtns.forEach(b => {
+      b.classList.remove('active');
+      b.classList.replace('text-primary', 'text-on-surface-variant') ||
+      (b.classList.contains('text-on-surface-variant') ? null : b.classList.add('text-on-surface-variant'));
+    });
+    btn.classList.add('active');
+    btn.classList.remove('text-on-surface-variant');
+    btn.classList.add('text-primary');
+  });
+});
+
+/* Search icon colour sync */
+const searchInput = document.getElementById('main-search');
+const searchIcon = searchInput.previousElementSibling;
+searchInput.addEventListener('focus', () => searchIcon.classList.replace('text-outline','text-primary'));
+searchInput.addEventListener('blur',  () => {
+  if (!searchInput.value) searchIcon.classList.replace('text-primary','text-outline');
+});
+
+/* Intersection Observer: staggered card entrance on scroll */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('article').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = `opacity 380ms cubic-bezier(0.22,1,0.36,1) ${i * 60}ms, transform 380ms cubic-bezier(0.22,1,0.36,1) ${i * 60}ms`;
+  io.observe(el);
+});
+</script>
+</body>
+</html>
+		
